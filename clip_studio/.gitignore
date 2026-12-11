@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+.env
+.env.*
+
+# Node / frontend
+node_modules/
+.dashboard/node_modules/
+package-lock.json
+npm-debug.log*
+
+# Build outputs
+output/
+backups/
+static/thumbnails/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/

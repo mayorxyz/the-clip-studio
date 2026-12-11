@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Clip Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="toolbar">
+    <select id="filter-series">
+        <option value="">All Series</option>
+    </select>
+
+    <select id="filter-bucket">
+        <option value="">All Buckets</option>
+    </select>
+
+    <select id="filter-status">
+        <option value="">All Status</option>
+        <option value="pending">Pending</option>
+        <option value="approved">Approved</option>
+        <option value="drafted">Drafted</option>
+        <option value="posted">Posted</option>
+        <option value="failed">Failed</option>
+    </select>
+
+    <input type="text" id="search" placeholder="Search caption/description">
+
+    <span id="selected-count">Selected: 0</span>
+
+    <button id="import-btn">Import New Batch</button>
+</div>
+
+<div id="grid" class="grid"></div>
+
+<script src="/static/js/dashboard.js"></script>
+</body>
+</html>

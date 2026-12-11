@@ -1,0 +1,171 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-status-pending: var(--status-pending);
+  --color-status-approved: var(--status-approved);
+  --color-status-drafted: var(--status-drafted);
+  --color-status-posted: var(--status-posted);
+  --color-status-failed: var(--status-failed);
+  --color-status-rejected: var(--status-rejected);
+  --color-status-uploading: var(--status-uploading);
+
+  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Cinematic near-black canvas */
+  --background: oklch(0.16 0.008 260);
+  --surface: oklch(0.19 0.009 260);
+  --surface-2: oklch(0.22 0.010 260);
+  --surface-3: oklch(0.26 0.011 260);
+  --foreground: oklch(0.96 0.005 250);
+
+  --card: oklch(0.20 0.009 260);
+  --card-foreground: oklch(0.96 0.005 250);
+  --popover: oklch(0.20 0.009 260);
+  --popover-foreground: oklch(0.96 0.005 250);
+
+  /* Electric amber accent */
+  --primary: oklch(0.82 0.16 75);
+  --primary-foreground: oklch(0.18 0.01 260);
+  --primary-glow: oklch(0.88 0.14 80);
+
+  --secondary: oklch(0.26 0.011 260);
+  --secondary-foreground: oklch(0.96 0.005 250);
+  --muted: oklch(0.24 0.010 260);
+  --muted-foreground: oklch(0.68 0.015 255);
+  --accent: oklch(0.30 0.012 260);
+  --accent-foreground: oklch(0.96 0.005 250);
+  --destructive: oklch(0.62 0.22 25);
+  --destructive-foreground: oklch(0.98 0.005 250);
+  --border: oklch(0.30 0.012 260 / 60%);
+  --input: oklch(0.24 0.010 260);
+  --ring: oklch(0.82 0.16 75 / 60%);
+
+  --status-pending: oklch(0.65 0.015 255);
+  --status-approved: oklch(0.72 0.17 152);
+  --status-drafted: oklch(0.70 0.15 240);
+  --status-posted: oklch(0.68 0.18 300);
+  --status-failed: oklch(0.65 0.22 25);
+  --status-rejected: oklch(0.45 0.10 20);
+  --status-uploading: oklch(0.72 0.16 220);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-image:
+      radial-gradient(ellipse 80% 60% at 50% -10%, oklch(0.30 0.06 75 / 0.15), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 100% 100%, oklch(0.30 0.04 260 / 0.20), transparent 60%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  /* subtle grain */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.035;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: oklch(0.82 0.16 75 / 0.35);
+    color: var(--color-foreground);
+  }
+
+  /* Scrollbars */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.30 0.012 260);
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: oklch(0.38 0.012 260); background-clip: padding-box; border: 2px solid transparent; }
+}
+
+@utility glass {
+  background: color-mix(in oklab, var(--surface) 70%, transparent);
+  backdrop-filter: blur(12px) saturate(1.2);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+}
+
+@utility card-hover {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  &:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in oklab, var(--primary) 40%, var(--border));
+    box-shadow:
+      0 20px 40px -20px oklch(0 0 0 / 0.6),
+      0 0 0 1px color-mix(in oklab, var(--primary) 25%, transparent),
+      0 0 30px -5px color-mix(in oklab, var(--primary) 20%, transparent);
+  }
+}
+
+@utility pulse-once {
+  animation: pulse-once 1.2s ease-out;
+}
+
+@keyframes pulse-once {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--primary) 60%, transparent); }
+  100% { box-shadow: 0 0 0 12px color-mix(in oklab, var(--primary) 0%, transparent); }
+}

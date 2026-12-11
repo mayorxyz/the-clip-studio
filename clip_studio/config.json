@@ -1,0 +1,23 @@
+{
+  "tiktok_access_token": null,
+  "clips_json_path": "C:\\Users\\USER\\Desktop\\clip_studio\\data\\clips.json",
+  "video_output_dir": "C:/Users/USER/Desktop/clips",
+  "video_input_dir": "C:/Users/USER/Desktop/clips",
+  "source_video_dir": "C:/Users/USER/Videos/american dad",
+  "pipeline_script": "C:\\Users\\USER\\Desktop\\clip_studio\\pipeline.py",
+  "TIKTOK_TOKEN": null,
+  "TIKTOK_REFRESH_TOKEN": null,
+  "TIKTOK_TOKEN_EXPIRES_IN": null,
+  "aspect_ratios": {
+    "9:16": {"w":1080,"h":1920,"label":"TikTok"},
+    "16:9": {"w":1920,"h":1080,"label":"YouTube"},
+    "1:1":  {"w":1080,"h":1080,"label":"Instagram"},
+    "4:3":  {"w":1440,"h":1080,"label":"YouTube Alt"},
+    "3:4":  {"w":1080,"h":1440,"label":"Vertical Alt"},
+    "5.8in":{"w":1170,"h":2532,"label":"Phone"},
+    "2:1":  {"w":2160,"h":1080,"label":"Wide"},
+    "2.35:1":{"w":2160,"h":919,"label":"Cinemascope"},
+    "1.85:1":{"w":2000,"h":1080,"label":"Widescreen"}
+  },
+  "default_aspect_ratio": "9:16"
+}
